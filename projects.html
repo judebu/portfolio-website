@@ -54,18 +54,18 @@
       overflow: hidden;
       cursor: pointer;
       transition: all 0.3s;
-      border: 1px solid rgba(74, 144, 226, 0.2);
+      border: 1px solid rgb(var(--glass-blue-rgb) / 0.2);
     }
 
     .project-card:hover {
       transform: translateY(-10px);
-      border-color: #4a90e2;
+      border-color: var(--glass-blue);
     }
 
     .project-image {
       width: 100%;
       height: 200px;
-      background: linear-gradient(135deg, #4a90e2 0%, #2e5c8a 100%);
+      background: linear-gradient(135deg, var(--glass-blue) 0%, #2e5c8a 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -106,15 +106,6 @@
       flex-wrap: wrap;
     }
 
-    .tag {
-      background: rgba(74, 144, 226, 0.2);
-      color: #4a90e2;
-      padding: 4px 10px;
-      border-radius: 15px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
     /* Detail Page */
     .project-detail {
       display: none;
@@ -133,21 +124,11 @@
     }
 
     .back-btn {
-      background: transparent;
-      border: 2px solid #4a90e2;
-      color: #4a90e2;
       padding: 10px 20px;
       border-radius: 25px;
       cursor: pointer;
       font-weight: 600;
       font-size: 14px;
-      transition: all 0.3s;
-      font-family: 'Poppins', sans-serif;
-    }
-
-    .back-btn:hover {
-      background: #4a90e2;
-      color: white;
     }
 
     .detail-title {
@@ -166,12 +147,12 @@
       background: rgba(46, 46, 46, 0.5);
       padding: 25px;
       border-radius: 10px;
-      border-left: 3px solid #4a90e2;
+      border-left: 3px solid var(--glass-blue);
     }
 
     .info-label {
       font-size: 12px;
-      color: #4a90e2;
+      width: fit-content;
       font-weight: 700;
       text-transform: uppercase;
       margin-bottom: 8px;
@@ -234,7 +215,7 @@
     .gallery-thumb:hover {
       transform: translateY(-3px);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      border-color: rgba(74, 144, 226, 0.45);
+      border-color: rgb(var(--glass-blue-rgb) / 0.45);
     }
 
     .gallery-label {
@@ -248,23 +229,16 @@
       text-align: center;
       white-space: nowrap;
       padding: 8px 14px;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 10px;
-      color: #ffffff;
       font-weight: 700;
       letter-spacing: 0.4px;
       text-transform: uppercase;
       font-size: 12px;
-      text-shadow: none;
-      transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .gallery-thumb:hover .gallery-label {
-      transform: translate(-50%, -52%);
-      color: #e6f0ff;
-      background: rgba(0, 0, 0, 0.6);
-      border-color: rgba(255, 255, 255, 0.45);
+    .gallery-thumb:is(:hover, :focus-visible) .gallery-label,
+    .carousel:hover .carousel-project-label {
+      --glass-bend: 9%;
     }
 
     .gallery-thumb:hover .gallery-image {
@@ -274,13 +248,6 @@
     .carousel-project-label {
       z-index: 4;
       text-decoration: none;
-    }
-
-    .carousel:hover .carousel-project-label {
-      transform: translate(-50%, -52%);
-      color: #e6f0ff;
-      background: rgba(0, 0, 0, 0.6);
-      border-color: rgba(255, 255, 255, 0.45);
     }
 
     .carousel:hover .carousel-slide.active {
@@ -301,7 +268,7 @@
     .carousel {
       position: relative;
       background: rgba(46, 46, 46, 0.65);
-      border: 1px solid rgba(74, 144, 226, 0.25);
+      border: 1px solid rgb(var(--glass-blue-rgb) / 0.25);
       border-radius: 16px;
       padding: 14px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
@@ -389,9 +356,6 @@
       top: 50%;
       transform: translateY(-50%);
       z-index: 3;
-      background: rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff;
       width: 42px;
       height: 42px;
       border-radius: 50%;
@@ -399,13 +363,6 @@
       display: grid;
       place-items: center;
       font-size: 18px;
-      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .carousel-btn:hover {
-      background: rgba(74, 144, 226, 0.9);
-      box-shadow: 0 12px 24px rgba(74, 144, 226, 0.25);
-      transform: translateY(-50%) translateY(-1px);
     }
 
     .carousel-btn.prev {
@@ -427,20 +384,13 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      border: 2px solid rgba(74, 144, 226, 0.6);
-      background: transparent;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .carousel-dot:hover {
-      transform: translateY(-1px);
-      border-color: #4a90e2;
     }
 
     .carousel-dot.active {
-      background: #4a90e2;
-      border-color: #4a90e2;
+      --glass-fill: #677ab0;
+      --glass-fill-hover: #748ac4;
+      border-color: var(--glass-blue);
     }
 
     /* Specific sizing tweak for the Mobile Movie App detail image */
@@ -459,7 +409,7 @@
     }
 
     .detail-description {
-      background: rgba(74, 144, 226, 0.05);
+      background: rgb(var(--glass-blue-rgb) / 0.05);
       padding: 30px;
       border-radius: 10px;
       margin-bottom: 30px;
@@ -483,23 +433,12 @@
     .view-project-btn {
       display: inline-block;
       padding: 12px 18px;
-      background: #4a90e2;
-      color: #ffffff;
-      border: 2px solid #4a90e2;
       border-radius: 12px;
       font-weight: 700;
       letter-spacing: 0.4px;
       text-transform: uppercase;
       font-size: 13px;
       text-decoration: none;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .view-project-btn:hover {
-      transform: translateY(-1px);
-      background: #5ba0f2;
-      border-color: #5ba0f2;
-      color: #ffffff;
     }
 
     .image-lightbox {
@@ -673,20 +612,19 @@
 </head>
 <body>
   <header>
-    <a class="logo" href="index.html">J <span>Jude Hosmer</span></a>
-    <nav class="nav-menu">
+    <button class="hamburger glass" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="nav-menu glass glass-panel" id="site-navigation" aria-label="Main navigation">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="projects.html" class="active">Projects</a></li>
-        <li><a href="resume.html">Resume</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="resume.html">Experience</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <div class="hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
   </header>
 
   <div class="projects-container">
@@ -700,7 +638,7 @@
         <div class="project-card" onclick="showProjectDetail(5)">
           <div class="project-image" style="background: #0d1c27;"><img src="images/atlas-preview.png" alt="Atlas Massachusetts site suitability map and location selection interface"></div>
           <div class="project-content">
-            <div class="project-title">Atlas — AI-Powered Data Center Site Selection</div>
+            <div class="project-title">Atlas&nbsp;<span class="project-title-separator" aria-hidden="true">·</span> AI-Powered Data Center Site Selection</div>
             <div class="project-desc">AI-powered data center site selection platform with an interactive 3D map of Massachusetts to evaluate power infrastructure, land availability, construction costs, and environmental impact.</div>
             <div class="project-tags">
               <span class="tag">Next.js</span>
@@ -718,7 +656,7 @@
         <div class="project-card" onclick="showProjectDetail(4)">
           <div class="project-image" style="background: #090a0b;"><img src="images/matchiqpreview.png" alt="MatchIQ sports prediction app preview" class="matchiq-preview"></div>
           <div class="project-content">
-            <div class="project-title">MatchIQ — Sports Prediction Web App</div>
+            <div class="project-title">MatchIQ&nbsp;<span class="project-title-separator" aria-hidden="true">·</span> Sports Prediction Web App</div>
             <div class="project-desc">Full-stack sports prediction app combining Elo ratings, expected goals (xG), Poisson models, and Monte Carlo simulations, with a historical match data pipeline and a personal betting profit tracker.</div>
             <div class="project-tags">
               <span class="tag">Next.js</span>
@@ -739,9 +677,9 @@
         <summary>Older Projects</summary>
         <div class="projects-grid">
         <div class="project-card" onclick="showProjectDetail(0)">
-          <div class="project-image" style="background: #0f1b2e;"><img src="/images/filmflow1.png" alt="FilmFlow preview"></div>
+          <div class="project-image" style="background: #0f1b2e;"><img src="images/filmflow1.png" alt="FilmFlow preview"></div>
           <div class="project-content">
-            <div class="project-title">FilmFlow — Web Movie App</div>
+            <div class="project-title">FilmFlow&nbsp;<span class="project-title-separator" aria-hidden="true">·</span> Web Movie App</div>
             <div class="project-desc">Responsive web app to browse, search, and save your favorite films.</div>
             <div class="project-tags">
               <span class="tag">React/Nextjs</span>
@@ -754,9 +692,9 @@
         </div>
 
         <div class="project-card" onclick="showProjectDetail(2)">
-          <div class="project-image" style="background: #0b1b2b;"><img src="/images/terrier-taste-1.png" alt="Terrier Taste preview"></div>
+          <div class="project-image" style="background: #0b1b2b;"><img src="images/terrier-taste-1.png" alt="Terrier Taste preview"></div>
           <div class="project-content">
-            <div class="project-title">Terrier Taste — Hackathon Project</div>
+            <div class="project-title">Terrier Taste&nbsp;<span class="project-title-separator" aria-hidden="true">·</span> Hackathon Project</div>
             <div class="project-desc">Discover top rated local restaurants through student reviews and filters.</div>
             <div class="project-tags">
               <span class="tag">Hackathon</span>
@@ -770,7 +708,7 @@
         </div>
 
         <div class="project-card" onclick="showProjectDetail(3)">
-          <div class="project-image" style="background: black;"><img src="/images/tapin-1.png" alt="Mobile Movie App preview"></div>
+          <div class="project-image" style="background: black;"><img src="images/tapin-1.png" alt="Mobile Movie App preview"></div>
           <div class="project-content">
             <div class="project-title">Mobile Movie App</div>
             <div class="project-desc">Mobile app for exploring and rating trending movies.</div>
@@ -791,20 +729,20 @@
     <!-- Project Detail Views -->
     <div id="project-detail-5" class="project-detail">
       <div class="detail-header">
-        <button class="back-btn" onclick="backToProjects()">← Back</button>
-        <h1 class="detail-title">Atlas — AI-Powered Data Center Site Selection</h1>
-        <a class="view-project-btn" href="https://atlasappai.vercel.app/" target="_blank" rel="noopener">View Project</a>
+        <button class="back-btn glass glass-subtle" onclick="backToProjects()">← Back</button>
+        <h1 class="detail-title">Atlas&nbsp;<span class="project-title-separator" aria-hidden="true">·</span> AI-Powered Data Center Site Selection</h1>
+        <a class="view-project-btn glass" href="https://atlasappai.vercel.app/" target="_blank" rel="noopener">View Project</a>
       </div>
 
       <div class="detail-layout">
         <div class="detail-left">
           <div class="detail-info">
             <div class="info-box">
-              <div class="info-label">Type:</div>
+              <div class="info-label glass-text">Type:</div>
               <div class="info-value">Full-Stack Web Application</div>
             </div>
             <div class="info-box">
-              <div class="info-label">Focus:</div>
+              <div class="info-label glass-text">Focus:</div>
               <div class="info-value">Geospatial Analysis &amp; AI-Assisted Site Selection</div>
             </div>
           </div>
@@ -826,7 +764,7 @@
           <div class="project-gallery">
             <a class="gallery-thumb" href="https://atlasappai.vercel.app/" target="_blank" rel="noopener" aria-label="View Atlas">
               <img src="images/atlas-preview.png" alt="Atlas interface showing Massachusetts site suitability scores and suggested locations" class="gallery-image">
-              <span class="gallery-label">View the full project here</span>
+              <span class="gallery-label glass glass-panel">View the full project here</span>
             </a>
           </div>
         </div>
@@ -836,20 +774,20 @@
 
     <div id="project-detail-4" class="project-detail">
       <div class="detail-header">
-        <button class="back-btn" onclick="backToProjects()">← Back</button>
-        <h1 class="detail-title">MatchIQ — Sports Prediction Web App</h1>
-        <a class="view-project-btn" href="https://match-iq-portfolio.vercel.app/" target="_blank" rel="noopener">View Project</a>
+        <button class="back-btn glass glass-subtle" onclick="backToProjects()">← Back</button>
+        <h1 class="detail-title">MatchIQ&nbsp;<span class="project-title-separator" aria-hidden="true">·</span> Sports Prediction Web App</h1>
+        <a class="view-project-btn glass" href="https://match-iq-portfolio.vercel.app/" target="_blank" rel="noopener">View Project</a>
       </div>
 
       <div class="detail-layout">
         <div class="detail-left">
           <div class="detail-info">
             <div class="info-box">
-              <div class="info-label">Created By:</div>
+              <div class="info-label glass-text">Created By:</div>
               <div class="info-value">Jude Hosmer</div>
             </div>
             <div class="info-box">
-              <div class="info-label">Type:</div>
+              <div class="info-label glass-text">Type:</div>
               <div class="info-value">Full-Stack Web Application</div>
             </div>
           </div>
@@ -876,7 +814,7 @@
           <div class="project-gallery">
             <a class="gallery-thumb" href="https://match-iq-portfolio.vercel.app/" target="_blank" rel="noopener" aria-label="View MatchIQ">
               <img src="images/matchiq-1.png" alt="MatchIQ match prediction interface" class="gallery-image">
-              <span class="gallery-label">View the full project here</span>
+              <span class="gallery-label glass glass-panel">View the full project here</span>
             </a>
           </div>
         </div>
@@ -885,28 +823,28 @@
 
     <div id="project-detail-0" class="project-detail">
       <div class="detail-header">
-        <button class="back-btn" onclick="backToProjects()">← Back</button>
-        <h1 class="detail-title">FilmFlow - Movie Discovery App</h1>
-        <a class="view-project-btn" href="https://fp-cs391.vercel.app/" target="_blank" rel="noopener">View Project</a>
+        <button class="back-btn glass glass-subtle" onclick="backToProjects()">← Back</button>
+        <h1 class="detail-title">FilmFlow&nbsp;<span class="project-title-separator" aria-hidden="true">·</span> Movie Discovery App</h1>
+        <a class="view-project-btn glass" href="https://fp-cs391.vercel.app/" target="_blank" rel="noopener">View Project</a>
       </div>
 
       <div class="detail-layout">
         <div class="detail-left">
           <div class="detail-info">
             <div class="info-box">
-              <div class="info-label">Created By:</div>
+              <div class="info-label glass-text">Created By:</div>
               <div class="info-value">Jude Hosmer & Ron Bajrami</div>
             </div>
             <div class="info-box">
-              <div class="info-label">Date:</div>
+              <div class="info-label glass-text">Date:</div>
               <div class="info-value">2025</div>
             </div>
             <div class="info-box">
-              <div class="info-label">Type:</div>
+              <div class="info-label glass-text">Type:</div>
               <div class="info-value">Final Project</div>
             </div>
             <div class="info-box">
-              <div class="info-label">Categories:</div>
+              <div class="info-label glass-text">Categories:</div>
               <div class="info-value">Web Application</div>
             </div>
           </div>
@@ -932,7 +870,7 @@
           <div class="project-gallery">
             <a class="gallery-thumb" href="https://fp-cs391.vercel.app/" target="_blank" rel="noopener">
               <img src="images/filmflow1.png" alt="FilmFlow interface preview" class="gallery-image gallery-image--filmflow">
-              <span class="gallery-label">View the full project here</span>
+              <span class="gallery-label glass glass-panel">View the full project here</span>
             </a>
           </div>
         </div>
@@ -941,28 +879,28 @@
 
     <div id="project-detail-2" class="project-detail">
       <div class="detail-header">
-        <button class="back-btn" onclick="backToProjects()">← Back</button>
-        <h1 class="detail-title">Terrier Taste — Hackathon Project</h1>
-        <a class="view-project-btn" href="https://terrier-taste-hackathon.vercel.app/" target="_blank" rel="noopener">View Project</a>
+        <button class="back-btn glass glass-subtle" onclick="backToProjects()">← Back</button>
+        <h1 class="detail-title">Terrier Taste&nbsp;<span class="project-title-separator" aria-hidden="true">·</span> Hackathon Project</h1>
+        <a class="view-project-btn glass" href="https://terrier-taste-hackathon.vercel.app/" target="_blank" rel="noopener">View Project</a>
       </div>
 
       <div class="detail-layout">
         <div class="detail-left">
           <div class="detail-info">
             <div class="info-box">
-              <div class="info-label">Created By:</div>
+              <div class="info-label glass-text">Created By:</div>
               <div class="info-value">Jude Hosmer, Kazi Hossain, Josh Ilano & Maxim Malikov</div>
             </div>
             <div class="info-box">
-              <div class="info-label">Date:</div>
+              <div class="info-label glass-text">Date:</div>
               <div class="info-value">Nov 2025</div>
             </div>
             <div class="info-box">
-              <div class="info-label">Type:</div>
+              <div class="info-label glass-text">Type:</div>
               <div class="info-value">Hackathon Project</div>
             </div>
             <div class="info-box">
-              <div class="info-label">Categories:</div>
+              <div class="info-label glass-text">Categories:</div>
               <div class="info-value">Full Stack App</div>
             </div>
           </div>
@@ -990,7 +928,7 @@
         <div class="detail-right">
           <div class="project-gallery">
             <div class="carousel" data-carousel="terrier">
-              <button class="carousel-btn prev" type="button" aria-label="Previous image">‹</button>
+              <button class="carousel-btn prev glass glass-panel" type="button" aria-label="Previous image">‹</button>
               <div class="carousel-window">
                 <div class="carousel-track" data-carousel-track>
                   <img src="images/terrier-taste-1.png" alt="Terrier Taste landing page" class="carousel-slide">
@@ -1000,15 +938,15 @@
                   <img src="images/terrier-taste-5.png" alt="Saved favorites gallery" class="carousel-slide">
                 </div>
               </div>
-              <a class="gallery-label carousel-project-label" href="https://terrier-taste-hackathon.vercel.app/" target="_blank" rel="noopener">View the full project here</a>
-              <button class="carousel-btn next" type="button" aria-label="Next image">›</button>
+              <a class="gallery-label carousel-project-label glass glass-panel" href="https://terrier-taste-hackathon.vercel.app/" target="_blank" rel="noopener">View the full project here</a>
+              <button class="carousel-btn next glass glass-panel" type="button" aria-label="Next image">›</button>
             </div>
             <div class="carousel-dots">
-              <button class="carousel-dot active" data-carousel-dot="0" aria-label="Go to image 1"></button>
-              <button class="carousel-dot" data-carousel-dot="1" aria-label="Go to image 2"></button>
-              <button class="carousel-dot" data-carousel-dot="2" aria-label="Go to image 3"></button>
-              <button class="carousel-dot" data-carousel-dot="3" aria-label="Go to image 4"></button>
-              <button class="carousel-dot" data-carousel-dot="4" aria-label="Go to image 5"></button>
+              <button class="carousel-dot glass glass-subtle active" data-carousel-dot="0" aria-label="Go to image 1"></button>
+              <button class="carousel-dot glass glass-subtle" data-carousel-dot="1" aria-label="Go to image 2"></button>
+              <button class="carousel-dot glass glass-subtle" data-carousel-dot="2" aria-label="Go to image 3"></button>
+              <button class="carousel-dot glass glass-subtle" data-carousel-dot="3" aria-label="Go to image 4"></button>
+              <button class="carousel-dot glass glass-subtle" data-carousel-dot="4" aria-label="Go to image 5"></button>
             </div>
           </div>
         </div>
@@ -1017,28 +955,28 @@
 
     <div id="project-detail-3" class="project-detail">
       <div class="detail-header">
-        <button class="back-btn" onclick="backToProjects()">← Back</button>
+        <button class="back-btn glass glass-subtle" onclick="backToProjects()">← Back</button>
         <h1 class="detail-title">Mobile Movie App</h1>
-        <a class="view-project-btn" href="https://google.com" target="_blank" rel="noopener">View Project</a>
+        <a class="view-project-btn glass" href="https://google.com" target="_blank" rel="noopener">View Project</a>
       </div>
 
       <div class="detail-layout">
         <div class="detail-left">
           <div class="detail-info">
             <div class="info-box">
-              <div class="info-label">Created By:</div>
+              <div class="info-label glass-text">Created By:</div>
               <div class="info-value">Jude Hosmer</div>
             </div>
             <div class="info-box">
-              <div class="info-label">Date:</div>
+              <div class="info-label glass-text">Date:</div>
               <div class="info-value">2025</div>
             </div>
             <div class="info-box">
-              <div class="info-label">Type:</div>
+              <div class="info-label glass-text">Type:</div>
               <div class="info-value">Personal Project</div>
             </div>
             <div class="info-box">
-              <div class="info-label">Categories:</div>
+              <div class="info-label glass-text">Categories:</div>
               <div class="info-value">Mobile App Development</div>
             </div>
           </div>
@@ -1062,7 +1000,7 @@
           <div class="project-gallery">
             <a class="gallery-thumb" href="https://google.com" target="_blank" rel="noopener">
               <img src="images/tapin-2.png" alt="Mobile Movie App Screenshot 2" class="gallery-image gallery-image--tapin">
-              <span class="gallery-label">View the full project here</span>
+              <span class="gallery-label glass glass-panel">View the full project here</span>
             </a>
           </div>
         </div>

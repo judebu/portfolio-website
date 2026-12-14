@@ -1,6 +1,6 @@
 // Typed.js animation (only on home page)
 var typedElement = document.querySelector(".typing");
-if (typedElement) {
+if (typedElement && typeof Typed === 'function') {
   var typed = new Typed(".typing", {
     strings: ["Frontend Developer", "Software Engineer", "UI Designer", "Full Stack Developer"],
     typeSpeed: 80,
@@ -15,25 +15,29 @@ const navMenu = document.querySelector('.nav-menu');
 const navLinks = document.querySelectorAll('.nav-menu a');
 
 if (hamburger && navMenu) {
-  // Toggle menu when hamburger is clicked
+  const setMenuOpen = (isOpen) => {
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+    navMenu.classList.toggle('active', isOpen);
+  };
+
   hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
+    setMenuOpen(hamburger.getAttribute('aria-expanded') === 'false');
   });
 
-  // Close menu when a nav link is clicked
   navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      navMenu.classList.remove('active');
-    });
+    link.addEventListener('click', () => setMenuOpen(false));
   });
 
-  // Close menu when clicking outside
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('header')) {
-      hamburger.classList.remove('active');
-      navMenu.classList.remove('active');
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('header')) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      hamburger.focus();
     }
   });
 }

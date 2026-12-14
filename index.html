@@ -9,10 +9,16 @@
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
   <script src="https://kit.fontawesome.com/a2d9d6b123.js" crossorigin="anonymous"></script>
   <style>
+    .contact-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
     .featured-section {
-      padding: 100px 60px;
-      background: linear-gradient(135deg, rgba(74, 144, 226, 0.05) 0%, rgba(46, 46, 46, 0.3) 100%);
-      margin: 60px 0;
+      padding: clamp(40px, 4.5vw, 64px) clamp(20px, 5vw, 60px);
+      background: linear-gradient(135deg, rgb(var(--glass-blue-rgb) / 0.05) 0%, rgba(46, 46, 46, 0.3) 100%);
     }
 
     .featured-container {
@@ -22,34 +28,20 @@
 
     .featured-header {
       text-align: center;
-      margin-bottom: 60px;
+      margin-bottom: clamp(24px, 3vw, 36px);
     }
 
     .featured-header h2 {
       font-size: 42px;
       font-weight: 700;
-      margin-bottom: 15px;
       color: white;
-    }
-
-    .featured-header h2 .highlight {
-      color: #4a90e2;
-    }
-
-    .featured-header p {
-      font-size: 16px;
-      color: #cfcfcf;
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.6;
     }
 
     .featured-projects-grid {
       display: grid;
-      grid-template-columns: minmax(0, 600px);
-      justify-content: center;
-      gap: 30px;
-      margin-bottom: 50px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
     }
 
     .featured-card-link {
@@ -62,7 +54,7 @@
       border-radius: 15px;
       overflow: hidden;
       transition: all 0.3s ease;
-      border: 1px solid rgba(74, 144, 226, 0.1);
+      border: 1px solid rgb(var(--glass-blue-rgb) / 0.1);
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -71,7 +63,7 @@
 
     .featured-card:hover {
       transform: translateY(-8px);
-      border-color: #4a90e2;
+      border-color: var(--glass-blue);
     }
 
     .featured-card-image {
@@ -107,7 +99,8 @@
       transition: opacity 0.3s ease;
     }
 
-    .featured-card:hover .featured-overlay {
+    .featured-card:hover .featured-overlay,
+    .featured-card-link:focus-visible .featured-overlay {
       opacity: 1;
     }
 
@@ -117,17 +110,14 @@
     }
 
     .view-btn {
-      background: #4a90e2;
-      color: white;
       padding: 10px 25px;
       border-radius: 25px;
       font-weight: 600;
-      transition: background 0.3s;
       display: inline-block;
     }
 
-    .view-btn:hover {
-      background: #3476c3;
+    .featured-card-link:is(:hover, :focus-visible) .view-btn {
+      --glass-bend: 9%;
     }
 
     .featured-card-content {
@@ -154,15 +144,6 @@
       flex-wrap: wrap;
     }
 
-    .featured-card-tags .tag {
-      background: rgba(74, 144, 226, 0.2);
-      color: #4a90e2;
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
     .featured-footer {
       display: flex;
       gap: 20px;
@@ -171,39 +152,18 @@
       flex-wrap: wrap;
     }
 
-    .btn-full {
-      background: #4a90e2;
-      color: white;
+    .btn-full,
+    .btn-github {
       padding: 12px 30px;
       border-radius: 30px;
       text-decoration: none;
       font-weight: 600;
-      transition: all 0.3s;
-      border: 2px solid #4a90e2;
-    }
-
-    .btn-full:hover {
-      background: #3476c3;
-      border-color: #3476c3;
     }
 
     .btn-github {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: transparent;
-      color: #cfcfcf;
-      padding: 12px 30px;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s;
-      border: 2px solid #4a90e2;
-    }
-
-    .btn-github:hover {
-      color: white;
-      background: rgba(74, 144, 226, 0.1);
     }
 
     .github-icon {
@@ -212,15 +172,26 @@
       filter: brightness(0) saturate(100%) invert(1);
     }
 
-    .btn-github:hover .github-icon {
-      filter: brightness(0) saturate(100%) invert(52%) sepia(60%) saturate(1445%) hue-rotate(195deg);
+    .availability {
+      width: fit-content;
+      margin: 22px auto 0;
+      padding: 14px 8px 0;
+      border-top: 1px solid rgb(var(--glass-blue-rgb) / 0.24);
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+
+    .availability-message {
+      color: var(--glass-ink);
+      font-weight: 600;
+    }
+
+    .availability-education {
+      margin-top: 4px;
+      color: #cfcfcf;
     }
 
     @media (max-width: 768px) {
-      .featured-section {
-        padding: 60px 30px;
-      }
-
       .featured-header h2 {
         font-size: 32px;
       }
@@ -243,55 +214,60 @@
 </head>
 <body>
   <header>
-    <a class="logo" href="index.html">J <span>Jude Hosmer</span></a>
-    <nav class="nav-menu">
+    <button class="hamburger glass" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="nav-menu glass glass-panel" id="site-navigation" aria-label="Main navigation">
       <ul>
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="resume.html">Resume</a></li>
+        <li><a href="resume.html">Experience</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <div class="hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
   </header>
 
   <section class="hero">
-    <div class="profile-img">
-      <img src="images/profilepicture.jpg" alt="Jude Hosmer">
-    </div>
-
     <div class="intro">
-      <p>Hi I'm <span class="typing"></span></p>
-      <h1>Jude Hosmer</h1>
-      <p class="desc">Hi, I'm a senior at Boston University majoring in computer science and economics. I'm interested in software engineering & full stack development.</p>
+      <p>Hi I'm <span class="typing glass-text"></span></p>
+      <h1 class="glass-text">Jude Hosmer</h1>
+      <p class="desc">Senior at Boston University majoring in computer science and economics.</p>
 
       <div class="buttons">
-        <a href="projects.html" class="btn">View Projects</a>
-        <a href="contact.html" class="btn outline">Contact</a>
+        <a href="projects.html" class="btn glass">View Projects</a>
+        <a href="contact.html" class="btn glass glass-subtle contact-button">
+          Contact
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 13 13 3 M5 3h8v8"/>
+          </svg>
+        </a>
       </div>
 
       <div class="socials">
-      <a href="https://linkedin.com/in/judehosmer" target="_blank" title="LinkedIn">
-        <img src="images/linkedin-svgrepo-com.svg" alt="LinkedIn" class="icon" />
-      </a>
-      <a href="https://github.com/judebu" target="_blank" title="GitHub">
-        <img src="images/github-mark.svg" alt="GitHub" class="icon" />
-      </a>
-      <a href="mailto:hosmerjude@gmail.com" title="Email">
-        <img src="images/Gmail_icon_(2020).svg" alt="Email" class="icon" />
-      </a>
-    </div>
+        <a class="glass glass-subtle" href="https://linkedin.com/in/judehosmer" target="_blank" title="LinkedIn">
+          <img src="images/linkedin-svgrepo-com.svg" alt="LinkedIn" class="icon" />
+        </a>
+        <a class="glass glass-subtle" href="https://github.com/judebu" target="_blank" title="GitHub">
+          <img src="images/github-mark.svg" alt="GitHub" class="icon github-icon" />
+        </a>
+        <a class="glass glass-subtle" href="mailto:hosmerjude@gmail.com" title="Email">
+          <img src="images/Gmail_icon_(2020).svg" alt="Email" class="icon" />
+        </a>
+      </div>
+
+      <div class="availability">
+        <p class="availability-message">Open to new grad roles and internships</p>
+        <p class="availability-education">Boston University <time datetime="2027-05">May 2027</time></p>
+      </div>
     </div>
   </section>
 
   <section class="featured-section">
     <div class="featured-container">
       <div class="featured-header">
-        <h2>Featured <span class="highlight">Projects</span></h2>
+        <h2>Featured <span class="glass-text">Projects</span></h2>
       </div>
 
       <div class="featured-projects-grid">
@@ -300,12 +276,12 @@
             <div class="featured-card-image">
               <img src="images/atlas-preview.png" alt="Atlas Massachusetts data center site suitability map" />
               <div class="featured-overlay">
-                <span class="view-btn">View Project</span>
+                <span class="view-btn glass">View Project</span>
               </div>
             </div>
             <div class="featured-card-content">
-              <h3>Atlas — AI-Powered Data Center Site Selection</h3>
-              <p>AI-powered data center site selection platform with an interactive 3D map of Massachusetts to evaluate power infrastructure, land availability, construction costs, and environmental impact.</p>
+              <h3>Atlas&nbsp;<span class="project-title-separator" aria-hidden="true">·</span> Data Center Site Selection Platform</h3>
+              <p>Data center site selection platform with an interactive 3D map of Massachusetts integrated with ClaudeAPI to evaluate power infrastructure, land availability, construction costs, and environmental impact.</p>
               <div class="featured-card-tags">
               <span class="tag">Next.js</span>
               <span class="tag">TypeScript</span>
@@ -324,11 +300,11 @@
             <div class="featured-card-image">
               <img src="images/matchiqpreview.png" alt="MatchIQ sports prediction app preview" />
               <div class="featured-overlay">
-                <span class="view-btn">View Project</span>
+                <span class="view-btn glass">View Project</span>
               </div>
             </div>
             <div class="featured-card-content">
-              <h3>MatchIQ — Sports Prediction Web App</h3>
+              <h3>MatchIQ&nbsp;<span class="project-title-separator" aria-hidden="true">·</span> Sports Prediction Web App</h3>
               <p>Full-stack sports prediction app combining Elo ratings, expected goals (xG), Poisson models, and Monte Carlo simulations, with a historical match data pipeline and a personal betting profit tracker.</p>
               <div class="featured-card-tags">
                 <span class="tag">Next.js</span>
@@ -346,8 +322,8 @@
       </div>
 
       <div class="featured-footer">
-        <a href="projects.html" class="btn-full">View All Projects</a>
-        <a href="https://github.com/judebu" target="_blank" class="btn-github">
+        <a href="projects.html" class="btn-full glass">View All Projects</a>
+        <a href="https://github.com/judebu" target="_blank" class="btn-github glass glass-subtle">
           <img src="images/github-mark.svg" alt="GitHub" class="github-icon" />
           View My GitHub
         </a>
