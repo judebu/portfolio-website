@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { HeroField } from "@/components/hero-field";
 import { ProjectCard } from "@/components/project-card";
 import { TypingRole } from "@/components/typing-role";
 import { ArrowUpRight, ExternalLink, lead, outlineButton, primaryButton, projectGap, sectionTitle, shell, textLink } from "@/components/ui";
@@ -50,21 +51,24 @@ function Availability() {
 
 export default function HomePage() {
   return (
-    <main id="main-content" tabIndex={-1} className={shell}>
-      <section aria-labelledby="intro-title" className="grid items-end gap-[clamp(24px,4vw,48px)] pt-[clamp(56px,8vw,120px)] pb-[clamp(48px,6vw,88px)] nav:grid-cols-[minmax(0,1fr)_minmax(225px,270px)]">
-        <div>
-          <p className="text-[15px] text-muted">Hi I&apos;m <TypingRole /></p>
-          <h1 id="intro-title" className="mt-1.5 mb-5 text-[clamp(46px,8.2vw,120px)] leading-[1.07] font-semibold tracking-[-.084em]">{siteName}</h1>
-          <p className={lead}>Senior at Boston University majoring in computer science and economics.</p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link href="/projects" className={primaryButton}>View Projects</Link>
-            <Link href="/contact" className={outlineButton}>Contact <ArrowUpRight /></Link>
+    <main id="main-content" tabIndex={-1}>
+      <section aria-labelledby="intro-title" className="relative isolate overflow-hidden">
+        <div className={`${shell} grid items-end gap-[clamp(24px,4vw,48px)] pt-[clamp(56px,8vw,120px)] pb-[clamp(48px,6vw,88px)] nav:grid-cols-[minmax(0,1fr)_minmax(225px,270px)]`}>
+          <div>
+            <p className="text-[15px] text-muted">Hi I&apos;m <TypingRole /></p>
+            <h1 id="intro-title" className="mt-1.5 mb-5 text-[clamp(46px,8.2vw,120px)] leading-[1.07] font-semibold tracking-[-.084em]">{siteName}</h1>
+            <p className={lead}>Senior at Boston University majoring in computer science and economics.</p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link href="/projects" className={primaryButton}>View Projects</Link>
+              <Link href="/contact" className={outlineButton}>Contact <ArrowUpRight /></Link>
+            </div>
           </div>
+          <Availability />
         </div>
-        <Availability />
+        <HeroField />
       </section>
 
-      <section aria-labelledby="featured-title" className="border-t border-line pt-[26px] pb-16">
+      <section aria-labelledby="featured-title" className={`${shell} border-t border-line pt-[26px] pb-16`}>
         <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
           <h2 id="featured-title" className={sectionTitle}>Featured Projects</h2>
           <Link href="/projects" className={`${textLink} group`}>

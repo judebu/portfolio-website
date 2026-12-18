@@ -42,3 +42,10 @@
   :focus-visible { @apply outline-2 outline-offset-4 outline-accent; }
   ::selection { @apply bg-accent text-canvas; }
 }
+
+@layer components {
+  .hero-field {
+    background: radial-gradient(ellipse at 76% 48%, rgb(66 100 173 / 16%), transparent 70%);
+    mask-image: linear-gradient(to bottom, transparent, black 14%, black 84%, transparent);
+  }
+}

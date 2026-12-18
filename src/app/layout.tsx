@@ -10,6 +10,7 @@ const poppins = localFont({
     { path: "./fonts/poppins-400.woff2", weight: "400" },
     { path: "./fonts/poppins-500.woff2", weight: "500" },
     { path: "./fonts/poppins-600.woff2", weight: "600" },
+    { path: "./fonts/poppins-800.woff2", weight: "800" },
   ],
   display: "swap",
   variable: "--font-poppins",

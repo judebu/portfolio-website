@@ -1,6 +1,6 @@
 # Jude Hosmer portfolio design
 
-The existing Jude Hosmer name is the wordmark. It appears in the shared header and in the home page display heading. The original Poppins typography and the soft blue accent are retained.
+The shared header uses a lowercase jh monogram in Poppins ExtraBold as the home button. The home page display heading uses the full Jude Hosmer name. The original Poppins typography and the soft blue accent are retained.
 
 | Role | Value |
 | --- | --- |

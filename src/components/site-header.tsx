@@ -38,7 +38,14 @@ export function SiteHeader() {
     <header ref={header} className="relative z-5 border-b border-line">
       <div className={`${shell} relative flex min-h-[72px] items-center justify-between gap-4`}>
         <a className="absolute top-2 left-0 z-10 -translate-y-[160%] bg-accent px-3 py-2 text-canvas focus:translate-y-0" href="#main-content">Skip to content</a>
-        <Link href="/" className="text-[14px] font-semibold tracking-[-.015em]" onClick={() => setOpenPath(null)}>{siteName}</Link>
+        <Link
+          href="/"
+          aria-label={`jh, ${siteName} home`}
+          onClick={() => setOpenPath(null)}
+          className="inline-flex size-12 shrink-0 items-center justify-start rounded-control text-[30px] leading-none font-extrabold tracking-[-.05em] transition-colors hover:text-accent motion-reduce:transition-none"
+        >
+          jh
+        </Link>
         <button
           ref={toggle}
           type="button"
