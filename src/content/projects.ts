@@ -57,7 +57,7 @@ export const projects: readonly Project[] = [
     name: "MatchIQ",
     subtitle: "Sports Prediction Web App",
     summary: "Full-stack sports prediction app combining Elo ratings, expected goals (xG), Poisson models, and Monte Carlo simulations, with a historical match data pipeline and a personal betting profit tracker.",
-    preview: screenshot("matchiqpreview", "MatchIQ sports prediction app preview", 2764, 1370),
+    preview: screenshot("matchiq-1", "MatchIQ sports prediction app preview", 2342, 1350),
     tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Pandas", "SQLAlchemy", "NextAuth", "Google OAuth"],
     facts: [
       ["Created By", "Jude Hosmer"],
@@ -68,7 +68,7 @@ export const projects: readonly Project[] = [
       "A historical match data pipeline built with Pandas and SQLAlchemy cleans datasets, removes duplicates, and calculates Elo ratings to support the prediction models.",
       "Google OAuth authentication through NextAuth gives users access to a PostgreSQL-backed profit tracker, where they can record daily betting results and monitor performance over time.",
     ],
-    gallery: [screenshot("matchiq-1", "MatchIQ match prediction interface", 1854, 1374)],
+    gallery: [screenshot("matchiq-1", "MatchIQ match prediction interface", 2342, 1350)],
     url: "https://match-iq-portfolio.vercel.app/",
   },
   {

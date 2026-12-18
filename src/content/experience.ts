@@ -35,7 +35,19 @@ export const education = {
   degree: "B.S. Computer Science & Economics",
   location: "Boston, MA",
   graduation: { date: "2027-05", label: "May 2027" },
-  coursework: "Data Structures and Algorithms, Computer Systems: C and Assembly, Full Stack Development, Analysis of Algorithms, Artificial Intelligence and Machine Learning, Combinatoric Structures and Discrete Mathematics, Linear Algebra, Applied Statistics, Calculus, Microeconomic and Macroeconomic Analysis, Empirical Economics",
+  coursework: [
+    "Data Structures and Algorithms",
+    "Computer Systems: C and Assembly",
+    "Full Stack Development",
+    "Analysis of Algorithms",
+    "Artificial Intelligence and Machine Learning",
+    "Combinatoric Structures and Discrete Mathematics",
+    "Linear Algebra",
+    "Applied Statistics",
+    "Calculus",
+    "Microeconomic and Macroeconomic Analysis",
+    "Empirical Economics",
+  ],
 };
 
 type Skill = { name: string; icon: string; lightIcon?: boolean; iconSize?: number };

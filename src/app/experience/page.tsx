@@ -40,10 +40,19 @@ export default function ExperiencePage() {
               <p className={timelineSubtitle}>{education.degree}</p>
               <p className={timelineDate}>{education.location} · <time dateTime={education.graduation.date}>{education.graduation.label}</time></p>
             </div>
-            <p className={timelineDescription}>
-              <strong className="font-semibold text-ink">Relevant coursework</strong><br />
-              {education.coursework}
-            </p>
+            <div className={timelineDescription}>
+              <p className="font-semibold text-ink">Relevant coursework</p>
+              <ul role="list">
+                {education.coursework.map((course, index) => (
+                  <li key={course} className="inline">
+                    {course}
+                    {index < education.coursework.length - 1 && (
+                      <>{"\u00a0"}<span aria-hidden="true" className="px-0.5 text-accent">•</span>{" "}</>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
       </div>

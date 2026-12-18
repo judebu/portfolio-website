@@ -15,6 +15,6 @@ Use Poppins for both display and reading text. The desktop content column caps a
 
 ## Source assets
 
-- Homepage project artwork uses [Atlas](public/images/atlas-preview.png) and [MatchIQ](public/images/matchiqpreview.png).
+- Homepage project artwork uses [Atlas](public/images/atlas-preview.png) and [MatchIQ](public/images/matchiq-1.png).
 - Gallery artwork uses [Atlas](public/images/atlas-preview.png), [MatchIQ](public/images/matchiq-1.png), [FilmFlow](public/images/filmflow1.png), the [Terrier Taste gallery](public/images/terrier-taste-1.png), and the [Mobile Movie App](public/images/tapin-2.png).
 - Social links use the existing [GitHub](public/images/github-mark.svg), [LinkedIn](public/images/linkedin-svgrepo-com.svg), and [Gmail](public/images/Gmail_icon_(2020).svg) marks.
