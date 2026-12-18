@@ -33,10 +33,10 @@ export function SkillsFilter() {
           <section key={id} aria-labelledby={`skills-${id}`}>
             <h3 id={`skills-${id}`} className="mb-2 leading-[1.4] text-accent">{label}</h3>
             <ul role="list" className="grid grid-cols-[repeat(auto-fit,minmax(min(175px,100%),1fr))] gap-x-4 gap-y-2 border-t border-line py-2.5">
-              {skills.map(({ name, icon, mark }) => (
+              {skills.map(({ name, icon, lightIcon, iconSize = 19 }) => (
                 <li key={name} className="flex min-h-11 items-center gap-2 text-[13px] [overflow-wrap:anywhere]">
-                  <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-control border border-line text-[10px] font-semibold text-accent">
-                    {icon ? <Image src={`/images/skills/${icon}.svg`} alt="" width={19} height={19} className={icon === "nextjs" ? "invert" : undefined} /> : mark}
+                  <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-control border border-line">
+                    <Image src={`/images/skills/${icon}.svg`} alt="" width={iconSize} height={iconSize} className={`object-contain${lightIcon ? " brightness-0 invert" : ""}`} />
                   </span>
                   {name}
                 </li>

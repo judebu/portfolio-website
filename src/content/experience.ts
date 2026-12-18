@@ -38,7 +38,7 @@ export const education = {
   coursework: "Data Structures and Algorithms, Computer Systems: C and Assembly, Full Stack Development, Analysis of Algorithms, Artificial Intelligence and Machine Learning, Combinatoric Structures and Discrete Mathematics, Linear Algebra, Applied Statistics, Calculus, Microeconomic and Macroeconomic Analysis, Empirical Economics",
 };
 
-type Skill = { name: string } & ({ icon: string; mark?: never } | { mark: string; icon?: never });
+type Skill = { name: string; icon: string; lightIcon?: boolean; iconSize?: number };
 
 export const skillCategories: readonly { id: string; label: string; skills: readonly Skill[] }[] = [
   {
@@ -48,11 +48,11 @@ export const skillCategories: readonly { id: string; label: string; skills: read
       { name: "Python", icon: "python" },
       { name: "TypeScript", icon: "typescript" },
       { name: "JavaScript", icon: "javascript" },
-      { name: "Go", mark: "Go" },
-      { name: "SQL", mark: "SQL" },
+      { name: "Go", icon: "go" },
+      { name: "SQL", icon: "sql", lightIcon: true },
       { name: "React", icon: "react" },
-      { name: "Next.js", icon: "nextjs" },
-      { name: "React Native", mark: "RN" },
+      { name: "Next.js", icon: "nextjs", lightIcon: true },
+      { name: "React Native", icon: "reactnative" },
       { name: "Tailwind CSS", icon: "tailwindcss" },
       { name: "HTML", icon: "html5" },
       { name: "Java", icon: "java" },
@@ -63,12 +63,12 @@ export const skillCategories: readonly { id: string; label: string; skills: read
     label: "Backend & APIs",
     skills: [
       { name: "Node.js", icon: "nodejs" },
-      { name: "Express", mark: "Ex" },
-      { name: "FastAPI", mark: "FA" },
-      { name: "REST APIs", mark: "API" },
-      { name: "OAuth", mark: "OA" },
-      { name: "OpenAI API", mark: "AI" },
-      { name: "LangChain", mark: "LC" },
+      { name: "Express", icon: "express", lightIcon: true },
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "REST APIs", icon: "rest-api", lightIcon: true },
+      { name: "OAuth", icon: "oauth" },
+      { name: "OpenAI API", icon: "openai", iconSize: 28 },
+      { name: "LangChain", icon: "langchain", lightIcon: true },
     ],
   },
   {
@@ -76,9 +76,9 @@ export const skillCategories: readonly { id: string; label: string; skills: read
     label: "Databases & Cloud",
     skills: [
       { name: "PostgreSQL", icon: "postgresql" },
-      { name: "MongoDB", mark: "M" },
-      { name: "Supabase", mark: "S" },
-      { name: "Prisma", mark: "P" },
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "Supabase", icon: "supabase" },
+      { name: "Prisma", icon: "prisma", lightIcon: true },
       { name: "Redis", icon: "redis" },
       { name: "AWS", icon: "amazonwebservices" },
       { name: "Docker", icon: "docker" },
@@ -89,13 +89,13 @@ export const skillCategories: readonly { id: string; label: string; skills: read
     label: "Tools",
     skills: [
       { name: "Git", icon: "git" },
-      { name: "GitHub", mark: "GH" },
-      { name: "GitHub Actions (CI/CD)", mark: "CI" },
-      { name: "Postman", mark: "P" },
-      { name: "Jest", mark: "J" },
-      { name: "React Testing Library", mark: "RTL" },
-      { name: "Pytest", mark: "Py" },
-      { name: "Slack", mark: "S" },
+      { name: "GitHub", icon: "github", lightIcon: true },
+      { name: "GitHub Actions (CI/CD)", icon: "githubactions" },
+      { name: "Postman", icon: "postman" },
+      { name: "Jest", icon: "jest" },
+      { name: "React Testing Library", icon: "testinglibrary", lightIcon: true },
+      { name: "Pytest", icon: "pytest" },
+      { name: "Slack", icon: "slack" },
     ],
   },
 ];
