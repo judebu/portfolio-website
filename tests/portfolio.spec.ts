@@ -13,12 +13,12 @@ test("navigate from the homepage to a project", async ({ page }) => {
 test("filter skills and display their icons", async ({ page }) => {
   await page.goto("/experience");
   const skills = page.locator("#skills-content");
-  await expect(skills.locator("img")).toHaveCount(33);
+  await expect(skills.locator("img")).toHaveCount(34);
   await page.getByRole("button", { name: "Backend & APIs" }).click();
   await expect(skills.locator("img")).toHaveCount(7);
   await expect(skills.getByText("OpenAI API", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "All", exact: true }).click();
-  await expect(skills.locator("img")).toHaveCount(33);
+  await expect(skills.locator("img")).toHaveCount(34);
 });
 
 test("contact fields show a single focus border", async ({ page }) => {

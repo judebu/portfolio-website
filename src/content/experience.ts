@@ -94,6 +94,7 @@ export const skillCategories: readonly { id: string; label: string; skills: read
       { name: "Postman", icon: "postman" },
       { name: "Jest", icon: "jest" },
       { name: "React Testing Library", icon: "testinglibrary", lightIcon: true },
+      { name: "Playwright", icon: "playwright" },
       { name: "Pytest", icon: "pytest" },
       { name: "Slack", icon: "slack" },
     ],

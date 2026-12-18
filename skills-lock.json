@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "beautiful-article": {
+      "source": "ConardLi/garden-skills",
+      "sourceType": "github",
+      "skillPath": "skills/beautiful-article/SKILL.md",
+      "computedHash": "159dcd01a5bbe3720ff8e02cb76107901616ee10894074b2dc916a5a27b944e7"
+    }
+  }
+}
