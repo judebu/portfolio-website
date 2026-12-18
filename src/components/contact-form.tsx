@@ -12,7 +12,7 @@ const emailConfig = {
 };
 
 const field = "grid gap-1.5 text-[13px] font-medium";
-const input = "w-full min-w-0 min-h-12 rounded-control border border-line bg-surface px-3 py-[11px] text-[16px] font-normal placeholder:text-muted focus:border-accent";
+const input = "w-full min-w-0 min-h-12 rounded-control border border-line bg-surface px-3 py-[11px] text-[16px] font-normal placeholder:text-muted focus:border-accent focus:outline-hidden";
 
 export function ContactForm() {
   const sending = useRef(false);
