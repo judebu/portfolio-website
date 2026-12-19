@@ -1,7 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { CommandMenu } from "@/components/command-menu";
+import { MotionRoot } from "@/components/motion-primitives";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { ThemeProvider } from "@/components/theme-provider";
+import { PortfolioToaster } from "@/components/toaster";
 import { siteDescription, siteName, siteUrl } from "@/content/site";
 import "./globals.css";
 
@@ -22,14 +27,43 @@ export const metadata: Metadata = {
   description: siteDescription,
 };
 
-export const viewport: Viewport = { colorScheme: "dark", themeColor: "#18191c" };
+export const viewport: Viewport = {
+  colorScheme: "dark light",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#111215" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
+  ],
+};
+
+// Synchronously apply persisted/preferred theme before paint to avoid flash.
+const themeScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem("theme");
+    var isDark = stored === "dark" || (stored !== "light" && (stored === null || window.matchMedia("(prefers-color-scheme: dark)").matches));
+    document.documentElement.classList.toggle("dark", isDark);
+  } catch (e) {
+    document.documentElement.classList.add("dark");
+  }
+})();
+`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={poppins.variable}>
-      <body className="min-h-dvh bg-canvas font-sans leading-[1.65] text-ink">
-        <SiteHeader />
-        {children}
+    <html lang="en" className={`dark ${poppins.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="flex min-h-dvh flex-col bg-canvas font-sans leading-[1.65] text-ink">
+        <ThemeProvider>
+          <MotionRoot>
+            <SiteHeader />
+            <div className="flex-1">{children}</div>
+            <SiteFooter />
+            <CommandMenu />
+            <PortfolioToaster />
+          </MotionRoot>
+        </ThemeProvider>
       </body>
     </html>
   );

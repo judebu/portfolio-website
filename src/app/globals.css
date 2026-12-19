@@ -1,16 +1,43 @@
 @import "tailwindcss" source("../");
 
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --page-gutter: clamp(20px, 5vw, 80px);
+  --canvas: #f6f7f9;
+  --surface: #ffffff;
+  --surface-elevated: #eef0f4;
+  --ink: #15171c;
+  --muted: #555b66;
+  --subtle: #6e7582;
+  --accent: #335fd1;
+  --accent-wash: rgb(51 95 209 / 10%);
+  --line: #dce0e8;
+  --line-strong: #c4cad6;
+  --success: #16794c;
+  --error: #c22e36;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #111215;
+  --surface: #181a1f;
+  --surface-elevated: #22252c;
+  --ink: #f2f3f6;
+  --muted: #a9adb8;
+  --subtle: #7a7f8c;
+  --accent: #9ab4f5;
+  --accent-wash: rgb(154 180 245 / 10%);
+  --line: #2b2e37;
+  --line-strong: #3c404c;
+  --success: #8bdda5;
+  --error: #ffa4a4;
+}
+
 @theme static {
-  --color-canvas: #18191c;
-  --color-surface: #22242a;
-  --color-ink: #f2f3f6;
-  --color-muted: #b5b8c2;
-  --color-accent: #9ab4f5;
-  --color-accent-wash: rgb(154 180 245 / 10%);
-  --color-line: #373a44;
-  --color-success: #8bdda5;
-  --color-error: #ffa4a4;
   --radius-control: 6px;
+  --radius-panel: 10px;
   --container-shell: 72.5rem;
   --breakpoint-compact: 32.5625rem;
   --breakpoint-nav: 43.8125rem;
@@ -32,10 +59,35 @@
 
 @theme inline {
   --font-sans: var(--font-poppins), sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--muted);
+  --color-ink-subtle: var(--subtle);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-wash: var(--accent-wash);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-success: var(--success);
+  --color-error: var(--error);
 }
 
 @layer base {
-  :root { --page-gutter: clamp(20px, 5vw, 80px); }
+  html {
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    transition: background-color 200ms cubic-bezier(.22, .75, .28, 1), color 200ms cubic-bezier(.22, .75, .28, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body { transition: none; }
+  }
   h1, h2, h3 { @apply text-balance; }
   p, li { @apply text-pretty; }
   button, summary { @apply cursor-pointer; }
@@ -45,7 +97,68 @@
 
 @layer components {
   .hero-field {
-    background: radial-gradient(ellipse at 76% 48%, rgb(66 100 173 / 16%), transparent 70%);
+    background: radial-gradient(ellipse at 76% 48%, rgb(66 100 173 / 14%), transparent 70%);
     mask-image: linear-gradient(to bottom, transparent, black 14%, black 84%, transparent);
   }
+}
+
+/* Command Menu (cmdk) */
+[cmdk-root] {
+  width: 100%;
+}
+
+[cmdk-group-heading] {
+  padding: 8px 12px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+[cmdk-item] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+[cmdk-item][data-selected="true"] {
+  background-color: var(--surface-elevated);
+  color: var(--ink);
+}
+
+[cmdk-item][data-selected="true"] .cmdk-shortcut {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+[cmdk-empty] {
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Magic UI Animated Theme Toggler (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
 }

@@ -13,9 +13,14 @@
     "node": ">=20.9.0"
   },
   "dependencies": {
+    "@heroicons/react": "^2.2.0",
+    "cmdk": "^1.1.1",
+    "cn": "^0.5.2",
+    "motion": "^15.0.3",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sonner": "^2.0.8"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

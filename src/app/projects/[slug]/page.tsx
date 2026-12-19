@@ -1,6 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BlurFade } from "@/components/magicui/blur-fade";
+import { MorphingImageDialog } from "@/components/motion-primitives/morphing-dialog";
 import { ProjectCarousel } from "@/components/project-carousel";
 import { ProjectHeading } from "@/components/project-heading";
 import { ExternalLink, ProjectTitle, Tags, innerPage, outlineButton, primaryButton, textLink } from "@/components/ui";
@@ -35,16 +36,20 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const portrait = project.galleryStyle === "portrait";
 
   return (
-    <main id="main-content" tabIndex={-1} className={`${innerPage} motion-safe:animate-reveal`}>
-      <header className="mb-8 grid items-end gap-5 border-b border-line pb-6 compact:grid-cols-[minmax(0,1fr)_auto]">
-        <Link href={`/projects#${project.slug}`} scroll={false} className={`${outlineButton} col-span-full justify-self-start`} aria-label="Back to projects">← Back</Link>
-        <ProjectHeading className="max-w-[24ch] text-[clamp(32px,4.6vw,58px)] leading-[1.1] font-semibold tracking-[-.065em]">
-          <ProjectTitle name={project.name} subtitle={project.detailSubtitle ?? project.subtitle} />
-        </ProjectHeading>
-        <ExternalLink href={project.url} className={`${primaryButton} max-compact:justify-self-start`}>View Project</ExternalLink>
-      </header>
+    <main id="main-content" tabIndex={-1} className={innerPage}>
+      <BlurFade>
+        <header className="mb-8 grid items-end gap-5 border-b border-line pb-6 compact:grid-cols-[minmax(0,1fr)_auto]">
+          <Link href={`/projects#${project.slug}`} scroll={false} className={`${outlineButton} group col-span-full justify-self-start`} aria-label="Back to projects">
+            <span aria-hidden="true" className="inline-block transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transition-none">←</span> Back
+          </Link>
+          <ProjectHeading className="max-w-[24ch] text-[clamp(32px,4.6vw,58px)] leading-[1.1] font-semibold tracking-[-.065em]">
+            <ProjectTitle name={project.name} subtitle={project.detailSubtitle ?? project.subtitle} />
+          </ProjectHeading>
+          <ExternalLink href={project.url} className={`${primaryButton} max-compact:justify-self-start`}>View Project</ExternalLink>
+        </header>
+      </BlurFade>
 
-      <div className="grid items-start gap-[clamp(24px,5vw,64px)] wide:grid-cols-2">
+      <BlurFade delay={0.07} className="grid items-start gap-[clamp(24px,5vw,64px)] wide:grid-cols-2">
         <div className="grid min-w-0 gap-6">
           <dl className="grid gap-4 compact:grid-cols-2">
             {project.facts.map(([label, value]) => (
@@ -68,16 +73,22 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         {project.gallery.length > 1 ? (
           <ProjectCarousel images={project.gallery} name={project.name} url={project.url} />
         ) : (
-          <ExternalLink href={project.url} className="group grid min-w-0 gap-2">
-            <Image
-              {...image}
+          <div className="grid min-w-0 gap-2">
+            <MorphingImageDialog
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
               sizes={portrait ? "280px" : "(max-width: 800px) 90vw, (max-width: 1290px) 43vw, 550px"}
-              className={`h-auto max-h-[560px] rounded-control border border-line bg-surface object-contain transition-colors group-hover:border-accent group-focus-visible:border-accent motion-reduce:transition-none ${portrait ? "w-[min(100%,280px)]" : "w-full"}`}
+              className={portrait ? "w-[min(100%,280px)]" : "w-full"}
+              caption={`${project.name} — ${image.alt}`}
             />
-            <span className={`${textLink} w-fit group-hover:underline`}>View the full project here</span>
-          </ExternalLink>
+            <ExternalLink href={project.url} className={`${textLink} group w-fit hover:underline`}>
+              View the full project here<span aria-hidden="true" className="ms-1 inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">↗</span>
+            </ExternalLink>
+          </div>
         )}
-      </div>
+      </BlurFade>
     </main>
   );
 }

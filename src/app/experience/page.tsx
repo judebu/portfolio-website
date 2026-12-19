@@ -1,3 +1,6 @@
+import { ExperienceTimeline } from "@/components/experience-timeline";
+import { BlurFade } from "@/components/magicui/blur-fade";
+import { InView } from "@/components/motion-primitives/in-view";
 import { SkillsFilter } from "@/components/skills-filter";
 import { innerPage, pageTitle, sectionTitle } from "@/components/ui";
 import { education, experience } from "@/content/experience";
@@ -16,48 +19,46 @@ export default function ExperiencePage() {
     <main id="main-content" tabIndex={-1} className={innerPage}>
       <div className="mb-14 grid gap-10">
         <section aria-labelledby="experience-heading">
-          <h1 id="experience-heading" className={`mb-7 ${pageTitle}`}>Experience</h1>
-          <ol role="list" className="border-b border-line">
-            {experience.map(({ title, organization, start, end, highlights }) => (
-              <li key={organization} className={timelineRow}>
-                <div>
-                  <h2 className={timelineTitle}>{title}</h2>
-                  <p className={timelineSubtitle}>{organization}</p>
-                  <p className={timelineDate}><time dateTime={start.date}>{start.label}</time> – <time dateTime={end.date}>{end.label}</time></p>
-                </div>
-                <ul className={`${timelineDescription} list-disc space-y-2 ps-[18px] marker:text-accent`}>
-                  {highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-                </ul>
-              </li>
-            ))}
-          </ol>
+          <BlurFade>
+            <h1 id="experience-heading" className={`mb-7 ${pageTitle}`}>Experience</h1>
+          </BlurFade>
+          <ExperienceTimeline items={experience} />
         </section>
         <section aria-labelledby="education-heading">
-          <h2 id="education-heading" className={`mb-4 ${sectionTitle}`}>Education</h2>
-          <div className={`${timelineRow} border-b`}>
-            <div>
-              <h3 className={timelineTitle}>{education.school}</h3>
-              <p className={timelineSubtitle}>{education.degree}</p>
-              <p className={timelineDate}>{education.location} · <time dateTime={education.graduation.date}>{education.graduation.label}</time></p>
-            </div>
-            <div className={timelineDescription}>
-              <p className="font-semibold text-ink">Relevant coursework</p>
-              <ul role="list">
-                {education.coursework.map((course, index) => (
-                  <li key={course} className="inline">
-                    {course}
-                    {index < education.coursework.length - 1 && (
-                      <>{"\u00a0"}<span aria-hidden="true" className="px-0.5 text-accent">•</span>{" "}</>
-                    )}
-                  </li>
+          <InView>
+            <h2 id="education-heading" className={`mb-4 ${sectionTitle}`}>Education</h2>
+            <div className={`${timelineRow} border-b`}>
+              <div>
+                <h3 className={timelineTitle}>{education.school}</h3>
+                <p className={timelineSubtitle}>{education.degree}</p>
+                <p className={timelineDate}>{education.location} · <time dateTime={education.graduation.date}>{education.graduation.label}</time></p>
+              </div>
+              <div className={`${timelineDescription} space-y-3`}>
+                <p className="font-semibold text-ink">Relevant coursework</p>
+                {education.coursework.map(({ category, courses }) => (
+                  <div key={category}>
+                    <p className="text-[13px] font-medium text-accent">{category}</p>
+                    <ul role="list" className="mt-0.5">
+                      {courses.map((course, index) => (
+                        <li key={course} className="inline">
+                          {course}
+                          {index < courses.length - 1 && (
+                            <>{"\u00a0"}<span aria-hidden="true" className="px-0.5 text-accent">•</span>{" "}</>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
-          </div>
+          </InView>
         </section>
       </div>
       <section aria-labelledby="skills">
-        <h2 id="skills" className={`mb-7 ${sectionTitle}`}>General Skills</h2>
+        <InView>
+          <h2 id="skills" className={`mb-7 ${sectionTitle}`}>General Skills</h2>
+        </InView>
         <SkillsFilter />
       </section>
     </main>

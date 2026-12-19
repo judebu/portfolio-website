@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { toast } from "sonner";
 import { profiles } from "@/content/site";
+import { TextMorph } from "./motion-primitives/text-morph";
 import { primaryButton } from "./ui";
 
 // These identifiers are the public configuration for the existing EmailJS template.
@@ -12,7 +14,7 @@ const emailConfig = {
 };
 
 const field = "grid gap-1.5 text-[13px] font-medium";
-const input = "w-full min-w-0 min-h-12 rounded-control border border-line bg-surface px-3 py-[11px] text-[16px] font-normal placeholder:text-muted focus:border-accent focus:outline-hidden";
+const input = "w-full min-w-0 min-h-12 rounded-control border border-line bg-surface px-3 py-[11px] text-[16px] font-normal placeholder:text-muted transition-colors duration-150 focus:border-accent focus:outline-hidden";
 
 export function ContactForm() {
   const sending = useRef(false);
@@ -35,8 +37,10 @@ export function ContactForm() {
       if (!response.ok) throw new Error(`EmailJS returned ${response.status}`);
       form.reset();
       setStatus("success");
+      toast.success("Message sent", { description: "I will get back to you soon." });
     } catch {
       setStatus("error");
+      toast.error("Message could not be sent", { description: `Reach me on LinkedIn or email ${profiles.email}.` });
     } finally {
       window.clearTimeout(timeout);
       sending.current = false;
@@ -60,7 +64,7 @@ export function ContactForm() {
       <input type="hidden" name="to_email" value={profiles.email} />
       <div className="col-span-full">
         <button type="submit" disabled={status === "sending"} className={primaryButton}>
-          {status === "sending" ? "Sending..." : "Send Email"}
+          <TextMorph>{status === "sending" ? "Sending..." : "Send Email"}</TextMorph>
         </button>
         <p role="status" className={`not-empty:mt-2.5 text-[14px] ${status === "success" ? "text-success" : "text-error"}`}>
           {status === "success" && "Message sent. I will get back to you soon."}

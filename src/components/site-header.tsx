@@ -1,29 +1,41 @@
 "use client";
 
+import {
+  Bars2Icon,
+  MagnifyingGlassIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navigation, siteName } from "@/content/site";
-import { control, shell } from "./ui";
+import { openCommandMenu } from "./command-menu";
+import { AnimatedThemeToggler } from "./magicui/animated-theme-toggler";
+import { EDITORIAL_EASE } from "./motion-primitives";
+import { AnimatedBackground } from "./motion-primitives/animated-background";
+import { shell } from "./ui";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
-  const header = useRef<HTMLElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
 
     function dismissOutside(event: PointerEvent) {
-      if (event.target instanceof Node && !header.current?.contains(event.target)) setOpenPath(null);
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setOpenPath(null);
+      }
     }
 
     function dismissOnEscape(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
       setOpenPath(null);
-      toggle.current?.focus();
+      toggleRef.current?.focus();
     }
 
     document.addEventListener("pointerdown", dismissOutside);
@@ -35,55 +47,145 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header ref={header} className="relative z-5 border-b border-line">
-      <div className={`${shell} relative flex min-h-[72px] items-center justify-between gap-4`}>
-        <a className="absolute top-2 left-0 z-10 -translate-y-[160%] bg-accent px-3 py-2 text-canvas focus:translate-y-0" href="#main-content">Skip to content</a>
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-md"
+    >
+      <div className={`${shell} relative flex h-16 items-center justify-between gap-4 nav:grid nav:grid-cols-[1fr_auto_1fr]`}>
+        <a
+          className="absolute top-2 left-0 z-10 -translate-y-[160%] rounded-control bg-accent px-3 py-2 text-[13px] font-medium text-canvas focus:translate-y-0"
+          href="#main-content"
+        >
+          Skip to content
+        </a>
+
+        {/* Left brand monogram */}
         <Link
           href="/"
           aria-label={`jh, ${siteName} home`}
           onClick={() => setOpenPath(null)}
-          className="inline-flex size-12 shrink-0 items-center justify-start rounded-control text-[30px] leading-none font-extrabold tracking-[-.05em] transition-colors hover:text-accent motion-reduce:transition-none"
+          className="inline-flex h-10 shrink-0 items-center justify-start justify-self-start rounded-control text-[26px] leading-none font-extrabold tracking-[-.05em] text-ink transition-colors hover:text-accent motion-reduce:transition-none"
         >
-          jh
+          jh<span aria-hidden="true" className="text-accent">.</span>
         </Link>
-        <button
-          ref={toggle}
-          type="button"
-          aria-label="Toggle navigation"
-          aria-controls="site-navigation"
-          aria-expanded={open}
-          onClick={() => setOpenPath(open ? null : pathname)}
-          className={`${control} group grid size-11 place-content-center justify-items-center gap-[5px] nav:hidden`}
-        >
-          <span className="h-0.5 w-[18px] bg-accent transition-transform group-aria-expanded:translate-y-[7px] group-aria-expanded:rotate-45 motion-reduce:transition-none forced-colors:bg-[ButtonText]" />
-          <span className="h-0.5 w-[18px] bg-accent transition-opacity group-aria-expanded:opacity-0 motion-reduce:transition-none forced-colors:bg-[ButtonText]" />
-          <span className="h-0.5 w-[18px] bg-accent transition-transform group-aria-expanded:-translate-y-[7px] group-aria-expanded:-rotate-45 motion-reduce:transition-none forced-colors:bg-[ButtonText]" />
-        </button>
-        <nav
-          id="site-navigation"
-          aria-label="Main navigation"
-          className={`max-nav:absolute max-nav:end-0 max-nav:top-[calc(100%+1px)] max-nav:w-[min(260px,100%)] max-nav:rounded-control max-nav:border max-nav:border-line max-nav:bg-canvas max-nav:p-1.5 max-nav:transition-[opacity,translate,visibility] motion-reduce:transition-none ${open ? "max-nav:visible max-nav:opacity-100" : "max-nav:pointer-events-none max-nav:invisible max-nav:-translate-y-1 max-nav:opacity-0"}`}
-        >
-          <ul className="grid nav:flex nav:gap-[clamp(16px,3vw,36px)]">
-            {navigation.map(({ href, label }) => {
-              const current = href === pathname;
-              const section = href !== "/" && pathname.startsWith(`${href}/`);
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    aria-current={current ? "page" : section ? "location" : undefined}
-                    onClick={() => setOpenPath(null)}
-                    className={`relative flex min-h-11 items-center text-[13px] transition-colors motion-reduce:transition-none max-nav:px-3 ${current || section ? "text-accent after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:bg-current max-nav:after:inset-x-3" : "text-muted hover:text-ink"}`}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              );
-            })}
+
+        {/* Centered desktop navigation with Motion Primitives AnimatedBackground hover pill */}
+        <nav aria-label="Main navigation" className="hidden justify-self-center nav:block">
+          <ul className="flex items-center gap-0.5">
+            <AnimatedBackground
+              enableHover
+              className="rounded-control bg-surface-elevated/80"
+            >
+              {navigation.map(({ href, label }) => {
+                const current = href === pathname;
+                const section = href !== "/" && pathname.startsWith(`${href}/`);
+                const active = current || section;
+                return (
+                  <li key={href} data-id={href}>
+                    <Link
+                      href={href}
+                      aria-current={current ? "page" : section ? "location" : undefined}
+                      className={`relative inline-flex h-9 items-center px-3 text-[13.5px] font-medium transition-colors duration-150 motion-reduce:transition-none ${
+                        active ? "text-ink" : "text-muted hover:text-ink"
+                      }`}
+                    >
+                      {label}
+                      {active && (
+                        <motion.span
+                          layoutId="header-nav-indicator"
+                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                          className="absolute inset-x-3 -bottom-[14.5px] h-[1.5px] bg-ink"
+                        />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </AnimatedBackground>
           </ul>
         </nav>
+
+        {/* Right search + Magic UI Animated Theme Toggler */}
+        <div className="flex items-center justify-self-end gap-1.5">
+          <button
+            type="button"
+            onClick={openCommandMenu}
+            aria-label="Open command menu"
+            className="inline-flex h-9 items-center gap-2 rounded-control border border-line bg-surface px-2.5 text-[12.5px] text-muted transition-colors hover:border-line-strong hover:text-ink motion-reduce:transition-none"
+          >
+            <MagnifyingGlassIcon className="size-3.5 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="hidden rounded border border-line bg-surface-elevated px-1.5 py-px font-mono text-[10px] leading-[1.35] text-ink-subtle sm:inline">
+              ⌘K
+            </kbd>
+          </button>
+
+          <AnimatedThemeToggler />
+
+          <button
+            ref={toggleRef}
+            type="button"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-controls="mobile-navigation"
+            aria-expanded={open}
+            onClick={() => setOpenPath(open ? null : pathname)}
+            className="grid size-9 place-items-center rounded-control border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink motion-reduce:transition-none nav:hidden"
+          >
+            {open ? (
+              <XMarkIcon className="size-4" aria-hidden="true" />
+            ) : (
+              <Bars2Icon className="size-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
+
+      {/* Animated mobile navigation dropdown */}
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+            className="overflow-hidden border-t border-line bg-canvas nav:hidden"
+          >
+            <ul className={`${shell} grid gap-1 py-3`}>
+              {navigation.map(({ href, label }, index) => {
+                const current = href === pathname;
+                const section = href !== "/" && pathname.startsWith(`${href}/`);
+                const active = current || section;
+                return (
+                  <motion.li
+                    key={href}
+                    initial={{ opacity: 0, x: -6 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.03, duration: 0.18, ease: EDITORIAL_EASE }}
+                  >
+                    <Link
+                      href={href}
+                      aria-current={current ? "page" : section ? "location" : undefined}
+                      onClick={() => setOpenPath(null)}
+                      className={`flex min-h-11 items-center justify-between rounded-control px-3 text-[14.5px] font-medium transition-colors ${
+                        active
+                          ? "bg-surface-elevated text-ink"
+                          : "text-muted hover:bg-surface hover:text-ink"
+                      }`}
+                    >
+                      <span>{label}</span>
+                      {active && (
+                        <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+                      )}
+                    </Link>
+                  </motion.li>
+                );
+              })}
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
