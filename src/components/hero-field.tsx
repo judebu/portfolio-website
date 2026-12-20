@@ -34,16 +34,9 @@ export function HeroField() {
       const phase = elapsed.current * 0.35;
       const columns = Math.max(28, Math.min(144, Math.ceil(width / 13)));
       const rows = Math.max(20, Math.min(34, Math.ceil(height / 14)));
-      const interactionRadius = Math.min(145, width * 0.28);
+      const interactionRadius = Math.min(120, width * 0.23);
 
       const interacting = pointer.strength > 0.01;
-      if (interacting) {
-        const glow = context.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, interactionRadius * 0.8);
-        glow.addColorStop(0, `rgba(117, 160, 255, ${0.12 * pointer.strength})`);
-        glow.addColorStop(1, "rgba(117, 160, 255, 0)");
-        context.fillStyle = glow;
-        context.fillRect(0, 0, width, height);
-      }
 
       context.strokeStyle = threadColor;
       context.lineWidth = 0.65;
@@ -62,21 +55,20 @@ export function HeroField() {
           let x = width * (u * 1.06 - 0.03) + 19 * Math.sin(v * 5 + u * 6 + phase);
           let y = height * (center + (v - 0.5) * spread + 0.11 * Math.sin(u * 8.2 + v * 5.5 + phase * 0.8));
 
-          let influence = 0;
           if (interacting) {
             const dx = x - pointer.x;
             const dy = y - pointer.y;
             const distance = Math.hypot(dx, dy);
-            influence = pointer.strength * Math.exp(-((distance / interactionRadius) ** 2) * 2);
+            const influence = pointer.strength * Math.exp(-((distance / interactionRadius) ** 2) * 2);
             x += (dx / (distance + 1)) * 30 * influence;
             y += (dy / (distance + 1)) * 30 * influence + Math.sin(distance * 0.055 - phase * 5) * 8 * influence;
           }
 
           const pulse = Math.max(0, Math.sin(u * 13 - phase * 2 + row * 0.6)) ** 6;
           const brightness = (0.18 + 0.42 * pulse) * (0.32 + 0.68 * u ** 1.2) * edgeFade;
-          const size = 0.75 + pulse * 0.65 + influence * 0.8;
+          const size = 0.75 + pulse * 0.65;
 
-          context.globalAlpha = Math.min(0.95, brightness + influence * 0.48);
+          context.globalAlpha = brightness;
           context.beginPath();
           context.arc(x, y, size, 0, Math.PI * 2);
           context.fill();

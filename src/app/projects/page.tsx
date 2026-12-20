@@ -6,7 +6,7 @@ import { innerPage, pageTitle } from "@/components/ui";
 import { currentProjects, olderProjects } from "@/content/projects";
 import { pageMetadata } from "@/content/site";
 
-export const metadata = pageMetadata("Projects", "Explore Jude Hosmer’s software projects, including Atlas, MatchIQ, FilmFlow, Terrier Taste, and Mobile Movie App.", "/projects", {
+export const metadata = pageMetadata("Projects", "Explore Jude Hosmer’s software projects, including Botfish, Atlas, MatchIQ, FilmFlow, Terrier Taste, and Mobile Movie App.", "/projects", {
   url: currentProjects[0].preview.src,
   alt: currentProjects[0].preview.alt,
 });

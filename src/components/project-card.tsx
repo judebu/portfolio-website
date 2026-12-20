@@ -30,7 +30,7 @@ export function ProjectCard({
       <MagicCard
         gradientSize={280}
         gradientOpacity={0.14}
-        className="relative aspect-[1.97] rounded-control border border-line bg-surface transition-colors duration-200 group-hover:border-accent/60 group-focus-within:border-accent motion-reduce:transition-none"
+        className="relative aspect-[1.6] rounded-control border border-line bg-surface transition-colors duration-200 group-hover:border-accent/60 group-focus-within:border-accent motion-reduce:transition-none"
       >
         <Image
           src={project.preview.src}
@@ -39,7 +39,7 @@ export function ProjectCard({
           sizes={sizes}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
-          className="object-cover object-top transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
+          className="object-contain transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
         />
         {beam && <BorderBeam size={110} duration={9} borderWidth={1.2} />}
       </MagicCard>

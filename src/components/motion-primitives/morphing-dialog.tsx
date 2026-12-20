@@ -73,7 +73,7 @@ export function MorphingImageDialog({
           width={width}
           height={height}
           sizes={sizes}
-          className="h-auto max-h-[560px] w-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.015] motion-reduce:transition-none"
+          className="h-auto max-h-[640px] w-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.015] motion-reduce:transition-none"
         />
       </motion.button>
 

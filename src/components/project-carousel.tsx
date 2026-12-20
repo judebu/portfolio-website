@@ -27,41 +27,43 @@ export function ProjectCarousel({ images, name, url }: { images: readonly Projec
   return (
     <>
       <section aria-label={`${name} screenshots`} aria-roledescription="carousel" className="grid min-w-0 gap-2" onKeyDown={handleArrowKeys}>
+        <button
+          ref={zoomButton}
+          type="button"
+          aria-label={`Enlarge ${image.alt}`}
+          onClick={() => {
+            lightbox.current?.showModal();
+            setShowImage(true);
+          }}
+          className="block w-full min-w-0 cursor-zoom-in overflow-hidden rounded-control border border-line bg-surface focus-visible:-outline-offset-4"
+        >
+          <span className="flex transition-transform duration-[220ms] motion-reduce:transition-none" style={{ transform: `translateX(-${index * 100}%)` }}>
+            {images.map((slide) => (
+              <span key={slide.src} className="block h-[clamp(250px,40vw,440px)] w-full min-w-0 shrink-0" aria-hidden="true">
+                <Image {...slide} alt="" sizes="(max-width: 800px) 90vw, (max-width: 1290px) 43vw, 550px" className="size-full object-contain" />
+              </span>
+            ))}
+          </span>
+        </button>
         <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2">
           <button type="button" aria-label="Previous image" onClick={() => moveBy(-1)} className={`${control} grid size-11 place-items-center text-[22px]`}>‹</button>
-          <button
-            ref={zoomButton}
-            type="button"
-            aria-label={`Enlarge ${image.alt}`}
-            onClick={() => {
-              lightbox.current?.showModal();
-              setShowImage(true);
-            }}
-            className="block min-w-0 cursor-zoom-in overflow-hidden rounded-control border border-line bg-surface focus-visible:-outline-offset-4"
-          >
-            <span className="flex transition-transform duration-[220ms] motion-reduce:transition-none" style={{ transform: `translateX(-${index * 100}%)` }}>
-              {images.map((slide) => (
-                <span key={slide.src} className="block h-[clamp(220px,33vw,420px)] w-full min-w-0 shrink-0" aria-hidden="true">
-                  <Image {...slide} alt="" sizes="(max-width: 800px) 80vw, 460px" className="size-full object-contain" />
-                </span>
-              ))}
-            </span>
-          </button>
+          <div className="flex flex-wrap justify-center gap-1" aria-label="Choose an image" role="group">
+            {images.map((image, slide) => (
+              <button
+                key={image.src}
+                type="button"
+                aria-label={`Go to image ${slide + 1}`}
+                aria-pressed={slide === index}
+                onClick={() => setIndex(slide)}
+                className="grid size-11 place-items-center rounded-control border border-transparent transition-colors hover:border-accent after:size-2 after:rounded-full after:border after:border-accent aria-pressed:after:bg-accent motion-reduce:transition-none forced-colors:aria-pressed:after:bg-[Highlight] forced-colors:aria-pressed:after:forced-color-adjust-none"
+              />
+            ))}
+          </div>
           <button type="button" aria-label="Next image" onClick={() => moveBy(1)} className={`${control} grid size-11 place-items-center text-[22px]`}>›</button>
-          <ExternalLink href={url} className={`${textLink} col-span-full w-fit`}>View the full project here</ExternalLink>
         </div>
-        <div className="flex flex-wrap gap-1" aria-label="Choose an image" role="group">
-          {images.map((image, slide) => (
-            <button
-              key={image.src}
-              type="button"
-              aria-label={`Go to image ${slide + 1}`}
-              aria-pressed={slide === index}
-              onClick={() => setIndex(slide)}
-              className="grid size-11 place-items-center rounded-control border border-transparent transition-colors hover:border-accent after:size-2 after:rounded-full after:border after:border-accent aria-pressed:after:bg-accent motion-reduce:transition-none forced-colors:aria-pressed:after:bg-[Highlight] forced-colors:aria-pressed:after:forced-color-adjust-none"
-            />
-          ))}
-        </div>
+        <ExternalLink href={url} className={`${textLink} group w-fit`}>
+          View the full project here<span aria-hidden="true" className="ms-1 inline-block text-[10px] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">↗</span>
+        </ExternalLink>
         <p role="status" className="sr-only">Image {index + 1} of {images.length}</p>
       </section>
 

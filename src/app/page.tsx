@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import atlasPreviewImage from "../../public/images/atlas-preview.png";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { HeroField } from "@/components/hero-field";
 import { DotPattern } from "@/components/magicui/dot-pattern";
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     title: `${siteName} | Portfolio`,
     description: siteDescription,
     url: "/",
-    images: [{ url: "/images/atlas-preview.png", alt: "Atlas Massachusetts data center site suitability map" }],
+    images: [{ url: atlasPreviewImage.src, alt: "Atlas Massachusetts data center site suitability map" }],
   },
 };
 

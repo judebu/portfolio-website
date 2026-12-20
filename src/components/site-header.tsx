@@ -53,7 +53,7 @@ export function SiteHeader() {
     >
       <div className={`${shell} relative flex h-16 items-center justify-between gap-4 nav:grid nav:grid-cols-[1fr_auto_1fr]`}>
         <a
-          className="absolute top-2 left-0 z-10 -translate-y-[160%] rounded-control bg-accent px-3 py-2 text-[13px] font-medium text-canvas focus:translate-y-0"
+          className="pointer-events-none absolute top-2 left-0 z-10 rounded-control bg-accent px-3 py-2 text-[13px] font-medium text-canvas opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100"
           href="#main-content"
         >
           Skip to content

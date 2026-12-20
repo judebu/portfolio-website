@@ -97,7 +97,6 @@
 
 @layer components {
   .hero-field {
-    background: radial-gradient(ellipse at 76% 48%, rgb(66 100 173 / 14%), transparent 70%);
     mask-image: linear-gradient(to bottom, transparent, black 14%, black 84%, transparent);
   }
 }

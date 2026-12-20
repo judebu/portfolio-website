@@ -79,12 +79,12 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               alt={image.alt}
               width={image.width}
               height={image.height}
-              sizes={portrait ? "280px" : "(max-width: 800px) 90vw, (max-width: 1290px) 43vw, 550px"}
-              className={portrait ? "w-[min(100%,280px)]" : "w-full"}
+              sizes={portrait ? "300px" : "(max-width: 800px) 90vw, (max-width: 1290px) 43vw, 550px"}
+              className={portrait ? "w-[min(100%,300px)]" : "w-full"}
               caption={`${project.name} — ${image.alt}`}
             />
             <ExternalLink href={project.url} className={`${textLink} group w-fit hover:underline`}>
-              View the full project here<span aria-hidden="true" className="ms-1 inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">↗</span>
+              View the full project here<span aria-hidden="true" className="ms-1 inline-block text-[10px] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">↗</span>
             </ExternalLink>
           </div>
         )}

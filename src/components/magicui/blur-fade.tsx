@@ -26,11 +26,7 @@ export function BlurFade({
 }: BlurFadeProps) {
   const prefersReduced = useReducedMotion();
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
-  const triggerProps = inView
+  const triggerProps = inView && !prefersReduced
     ? {
         initial: { y: yOffset, opacity: 0, filter: `blur(${blur})` },
         whileInView: { y: 0, opacity: 1, filter: "blur(0px)" },
@@ -44,7 +40,7 @@ export function BlurFade({
   return (
     <motion.div
       {...triggerProps}
-      transition={{ duration, delay, ease: defaultEase }}
+      transition={{ duration: prefersReduced ? 0 : duration, delay: prefersReduced ? 0 : delay, ease: defaultEase }}
       className={className}
     >
       {children}
