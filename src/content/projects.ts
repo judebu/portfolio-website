@@ -82,7 +82,7 @@ export const projects: readonly Project[] = [
     featuredSubtitle: "Data Center Site Selection Platform",
     featuredSummary: "Data center site selection platform with an interactive 3D map of Massachusetts integrated with ClaudeAPI to evaluate power infrastructure, land availability, construction costs, and environmental impact.",
     featuredAlt: "Atlas Massachusetts data center site suitability map",
-    preview: screenshot(atlasPreviewImage, "Atlas site suitability map and detailed screening factors for Holyoke, Massachusetts"),
+    preview: screenshot(atlasPreviewImage, "Atlas statewide Massachusetts site suitability map with ranked sites and the site inspector panel"),
     tags: ["Next.js", "TypeScript", "Python", "MapLibre", "deck.gl", "Claude API", "AWS Bedrock"],
     facts: [
       ["Type", "Full-Stack Web Application"],
@@ -93,7 +93,7 @@ export const projects: readonly Project[] = [
       "The platform integrates geospatial and environmental datasets with the Claude API through AWS Bedrock to compare locations, assess infrastructure feasibility and community impact, and recommend optimal sites for data center development.",
     ],
     gallery: [
-      screenshot(atlasPreviewImage, "Atlas site inspector showing Holyoke’s suitability score, grid access, power cost, and screening factors"),
+      screenshot(atlasPreviewImage, "Atlas statewide Massachusetts site suitability map with ranked sites and example site scores"),
       screenshot(atlasOverviewImage, "Atlas statewide Massachusetts suitability map with ranked screening cells and a suitability legend"),
     ],
     url: "https://atlasappai.vercel.app/",
